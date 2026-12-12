@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Mellal — Beauty Studio</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f2eb;
+    color: #382d26;
+    font-family: Arial, sans-serif;
+    padding-bottom: 30px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #30251e, #886b50);
+    color: white;
+    padding: 55px 20px;
+    text-align: center;
+    border-radius: 0 0 35px 35px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 45px;
+    font-weight: normal;
+    letter-spacing: 8px;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #e8d5be;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.container {
+    padding: 20px;
+    max-width: 550px;
+    margin: auto;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 26px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.service {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.emoji {
+    font-size: 30px;
+    background: #f5eee4;
+    padding: 12px;
+    border-radius: 15px;
+}
+
+small {
+    color: #8d7c6d;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+input, select {
+    border: 1px solid #e1d5c6;
+    background: #fcfaf7;
+    color: #382d26;
+}
+
+button {
+    border: none;
+    background: #947452;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    opacity: 0.8;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #998775;
+    font-size: 12px;
+    padding: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <p>BEAUTY STUDIO</p>
+    <h1>MELLAL</h1>
+    <div>Красота начинается с заботы о себе</div>
+</div>
+
+<div class="container">
+
+    <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+        ✨ Записаться онлайн
+    </button>
+
+    <h2>Наши услуги</h2>
+
+    <div class="card service">
+        <div class="emoji">✂️</div>
+        <div>
+            <b>Стрижки и укладки</b><br>
+            <small>Создадим ваш идеальный образ</small>
+        </div>
+    </div>
+
+    <div class="card service">
+        <div class="emoji">💅</div>
+        <div>
+            <b>Маникюр и педикюр</b><br>
+            <small>Красота в каждой детали</small>
+        </div>
+    </div>
+
+    <div class="card service">
+        <div class="emoji">🎨</div>
+        <div>
+            <b>Окрашивание</b><br>
+            <small>Подчеркнём индивидуальность</small>
+        </div>
+    </div>
+
+    <h2 id="booking">Онлайн-запись</h2>
+
+    <form class="card" id="bookingForm">
+
+        <label>Ваше имя</label>
+        <input id="name"
+               placeholder="Как вас зовут?"
+               maxlength="80"
+               required>
+
+        <label>Выберите дату</label>
+        <select id="date" required></select>
+
+        <label>Выберите время</label>
+        <select id="time" required>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>12:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+            <option>17:00</option>
+        </select>
+
+        <button type="submit">
+            Подтвердить запись
+        </button>
+
+        <p>
+            <small>
+                Бот проверит доступность времени
+                и подтвердит вашу запись.
+            </small>
+        </p>
+
+    </form>
+
+    <h2>Контакты</h2>
+
+    <div class="card">
+        <p>📍 ул. Пушкина, д. 10</p>
+        <p>📞 +7 (999) 123-45-67</p>
+        <p>🕒 Ежедневно с 10:00 до 20:00</p>
+    </div>
+
+</div>
+
+<footer>
+    MELLAL BEAUTY STUDIO
+    <br><br>
+    Разработано GorynStudio
+</footer>
+
+<script>
+
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+    tg.ready();
+    tg.expand();
+}
+
+const dateSelect = document.getElementById("date");
+
+for (let i = 1; i <= 7; i++) {
+
+    const d = new Date();
+    d.setDate(d.getDate() + i);
+
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+
+    const option = document.createElement("option");
+
+    option.value = `${year}-${month}-${day}`;
+
+    option.textContent = d.toLocaleDateString("ru-RU", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+    });
+
+    dateSelect.appendChild(option);
+}
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+
+    if (!name || !date || !time) {
+        alert("Заполните все поля");
+        return;
+    }
+
+    if (!tg || tg.platform === "unknown") {
+        alert("Для записи откройте приложение через Telegram.");
+        return;
+    }
+
+    try {
+        tg.sendData(JSON.stringify({
+            action: "booking",
+            name: name,
+            date: date,
+            time: time
+        }));
+    } catch (error) {
+        alert("Откройте приложение через кнопку бота.");
+    }
+
+});
+
+</script>
+
+</body>
+</html>
