@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+CTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -247,7 +247,7 @@ for (let i = 1; i <= 7; i++) {
     dateSelect.appendChild(option);
 }
 
-document.getElementById("bookingForm").addEventListener("submit", function(e) {
+document.("bookingForm").addEventListener("submit", function(e) {
 
     e.preventDefault();
 
@@ -266,19 +266,4 @@ document.getElementById("bookingForm").addEventListener("submit", function(e) {
     }
 
     try {
-        tg.sendData(JSON.stringify({
-            action: "booking",
-            name: name,
-            date: date,
-            time: time
-        }));
-    } catch (error) {
-        alert("Откройте приложение через кнопку бота.");
-    }
-
-});
-
-</script>
-
-</body>
-</html>
+        tg.sendData(JSON.stringify
